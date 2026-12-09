@@ -1,0 +1,77 @@
+LESSON 1: Understanding Pandas data structures
+         Pandas has two important data structures.
+
+A. Series
+A Series is a one-dimensional array with labels.
+  
+import pandas as pd
+marks = pd.Series([80, 90, 75, 95])
+print(marks)
+
+You can also give custom labels:
+
+import pandas as pd
+marks = pd.Series(
+    [80, 90, 75],
+    index=["Rahul", "Aman", "Priya"])
+print(marks)
+
+B. DataFrame
+A DataFrame is a two-dimensional table consisting of rows and columns.
+
+import pandas as pd
+print("---student marksheet---")
+data=pd.DataFrame([[90,50,60],[12,53,64],[75,54,64]],
+columns=["maths","science","computer"],
+index=[1,2,3])
+print(data)
+
+Second Example:
+import pandas as pd
+data = {
+    "Name": ["Rahul", "Aman", "Priya", "Neha"],
+    "Age": [22, 25, 21, 24],
+    "Salary": [25000, 35000, 30000, 40000]
+}
+df = pd.DataFrame(data)
+print(df)
+
+LESSON 2: Loading datasets
+Pandas can read different file formats.
+  
+# FOR CSV FILE
+df = pd.read_csv("data.csv")
+# Excel
+df = pd.read_excel("data.xlsx")
+# JSON
+df = pd.read_json("data.json")
+# SQL
+df = pd.read_sql("SELECT * FROM employees", connection)
+
+  *** Important functions:
+
+Function             Purpose
+head()               First 5 rows
+tail()               Last 5 rows
+shape                Number of rows and columns
+columns              Column names
+info()               Dataset information
+describe()           Statistical summary
+dtypes               Data types
+sample()             Random rows
+
+Practice These function on privios data example:
+print(df.head(10)) #here you can write specific number or it auto give first five digits
+print(df.shape)
+print(df.columns)
+print(df.info())
+print(df.describe())
+
+Lesson 3: Selecting columns and rows
+Select one column:
+
+  
+
+
+
+
