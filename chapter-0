@@ -1,0 +1,25 @@
+WHAT IS PANDAS ??  
+Pandas is a Python library used for data manipulation and analysis.
+
+WHAT IS MANIPULATION ??
+Changing, Organizing, or preparing data to make it useful and easier to understand.
+
+what is Analysis ??
+Extracting patterns, and insight from the data to solve problem.        
+
+You can use Pandas to:
+Read Excel, CSV, JSON and SQL data.
+Clean missing and duplicate data.
+Filter and sort records.
+Perform calculations.
+Group and aggregate data.
+Merge multiple datasets.
+Analyze business data.
+Prepare data for Machine Learning.
+
+Think of Pandas as Excel on steroids, with Python programming power.
+step 1 : install pandas:
+python -m pip install pandas   
+
+
+        
