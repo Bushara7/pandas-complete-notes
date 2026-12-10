@@ -1,23 +1,69 @@
-LESSON 1: Understanding Pandas data structures
-         Pandas has two important data structures.
-
-A. Series
-A Series is a one-dimensional array with labels.
+➡️ Understanding Pandas data structures
+Pandas has two important data structures.
+➡️ A. Series
+   A Series is a one-dimensional array with labels.
   
 import pandas as pd
 marks = pd.Series([80, 90, 75, 95])
 print(marks)
 
 You can also give custom labels:
-
 import pandas as pd
 marks = pd.Series(
     [80, 90, 75],
     index=["Rahul", "Aman", "Priya"])
 print(marks)
 
-B. DataFrame
-A DataFrame is a two-dimensional table consisting of rows and columns.
+➡️ Series attributes
+   marks.values      # Returns underlying values
+   marks.index       # Returns index labels
+   marks.dtype       # Shows data type
+   marks.shape       # Shows dimensions
+   marks.size        # Number of elements
+   marks.ndim        # Number of dimensions
+   marks.name        # Series name
+
+➡️ Series operations:
+   marks + 5
+   marks - 5
+   marks * 2
+   marks / 2
+   marks ** 2
+
+➡️ Comparison:
+   marks > 80
+   marks == 85
+
+➡️ Series methods:
+   marks.sum()
+   marks.mean()
+   marks.median()
+   marks.min()
+   marks.max()
+   marks.std()
+   marks.var()
+   marks.count()
+   marks.unique()
+   marks.nunique()
+   marks.value_counts()
+   marks.sort_values()
+   marks.sort_index()
+
+➡️ Missing values in Series
+   data = pd.Series([10, 20, None, 40])
+
+   data.isna()     # Find missing values [You can also use isnull() ]
+   data.notna()    # Find available values
+   data.dropna()   # Remove missing values
+   data.fillna(0)  # Replace missing values
+
+     ➡️ For numerical datasets, you can also use statistical values:
+        data.fillna(data.mean())    # Replace with average
+        data.fillna(data.median())  # Replace with median
+        data.fillna(data.mode()[0]) # Replace with most frequent value
+
+➡️ B. DataFrame
+   A DataFrame is a two-dimensional table consisting of rows and columns.
 
 import pandas as pd
 print("---student marksheet---")
@@ -36,9 +82,8 @@ data = {
 df = pd.DataFrame(data)
 print(df)
 
-LESSON 2: Loading datasets
+➡️ Loading datasets
 Pandas can read different file formats.
-  
 # FOR CSV FILE
 df = pd.read_csv("data.csv")
 # Excel
@@ -48,8 +93,7 @@ df = pd.read_json("data.json")
 # SQL
 df = pd.read_sql("SELECT * FROM employees", connection)
 
-  *** Important functions:
-
+➡️ Important functions:
 Function             Purpose
 head()               First 5 rows
 tail()               Last 5 rows
@@ -67,8 +111,66 @@ print(df.columns)
 print(df.info())
 print(df.describe())
 
-Lesson 3: Selecting columns and rows
-Select one column:
+➡️ Selecting columns and rows
+   Select one column:
+     print(df["Name"])
+
+   Select multiple columns:
+     print(df[["Name", "Marks"]])
+
+   Select a column using attribute notation:
+     print(df.Name)
+
+➡️ Adding columns:
+    print(df["Country"] = "India")
+
+   Create a calculated column:
+     print(df["Percentage"] = df["Marks"] / 100 * 100)
+
+   Insert a column at a particular position:
+     print(df.insert(1, "Country", "India"))
+
+➡️ Updating columns:
+    print(df["Marks"] = df["Marks"] + 5)
+
+    Rename columns:
+    df = df.rename(columns={
+       "Name": "Student_Name",
+       "Marks": "Student_Marks"
+    })
+
+    Rename all columns:
+      print(df.columns = ["Student", "Age", "Marks", "City"])
+
+➡️ Removing columns and rows
+    Remove a column:
+      print(df.drop(columns=["City"]))
+
+    Remove multiple columns:
+      print(df.drop(columns=["City", "Age"]))
+
+    Remove rows:
+      print(df.drop(index=[0, 1]))
+
+Note: Pandas generally returns a new DataFrame rather than changing the original one.
+      Use assignment or inplace=True where supported.
+
+➡️ Copying a DataFrame
+    new_df = df.copy()
+
+Note: This is useful when you want to modify data without 
+       unintentionally changing the original object.
+
+Exercise:
+1.   Create a Series of five employees and their salaries. Calculate the total 
+     salary, average salary, highest salary and lowest salary.
+
+2.   Create a DataFrame of 10 students with their names, ages, marks and cities.
+     Add a percentage column, rename two columns and remove the city column.
+
+
+
+
 
   
 
