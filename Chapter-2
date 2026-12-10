@@ -1,0 +1,151 @@
+➡️ SELECTING AND FILTERING DATA
+    loc, iloc and Conditional Filtering
+➡️ Understanding loc:
+   loc selects data using labels.         df.loc[0]
+   Select a specific row:                 df.loc[1]
+   Select a particular value:             df.loc[0, "Name"]
+   Select multiple rows:                  df.loc[0:2]  #(Remember: label-based slicing 
+                                               includes the ending label when applicable.)
+   Select specific rows and columns:      df.loc[0:2, ["Name", "Marks"]]
+ 
+➡️ Understanding iloc:
+   iloc selects data using integer positions.     df.iloc[0]
+   First row, second column:                      df.iloc[0, 1]
+   First three rows:                              df.iloc[0:3]
+   First three rows and first two columns:        df.iloc[0:3, 0:2]  
+  (Remember: positional slicing excludes the ending position.)
+
+➡️ Conditional filtering:
+   Find students with marks above 80:    df[df["Marks"] > 80]
+   Find students younger than 20:        df[df["Age"] < 20]
+   Find students from Delhi:             df[df["City"] == "Delhi"]
+
+➡️ Multiple conditions
+   Use & for AND.            df[(df["Marks"] > 80) & (df["Age"] < 20)]
+   Use | for OR.             df[(df["City"] == "Delhi") | (df["City"] == "Mumbai")]
+   Use ~ for NOT.            df[~(df["City"] == "Delhi")]
+Note: Always put individual conditions inside parentheses.
+
+➡️ isin():
+Find students from selected cities:    df[df["City"].isin(["Delhi", "Mumbai"])]
+
+➡️ between() :     df[df["Marks"].between(70, 90)]
+
+➡️ query() :               df.query("Marks > 80")
+   Multiple conditions:    df.query("Marks > 80 and Age < 20")
+
+➡️ String filtering:       df[df["Name"].str.contains("A", case=False, na=False)]
+  
+Other useful operations:
+df["Name"].str.startswith("A")
+df["Name"].str.endswith("a")
+df["Name"].str.len()
+
+➡️ DATA CLEANING
+➡️ Handling Missing Data: 
+   Real-world datasets are rarely perfect.
+   Missing information is one of the most common problems in data analysis.
+
+➡️ Understanding missing values
+data = {
+    "Name": ["Aisha", "Rahul", "Aman", "Sara"],
+    "Age": [19, None, 20, 21],
+    "Marks": [85, 76, None, 88]
+}
+df = pd.DataFrame(data)
+
+➡️ Detecting missing values:
+   df.isna()
+   df.isnull()
+   df.notna()
+   df.isna().sum()
+Calculate the percentage of missing values: missing_percentage = (df.isna().mean() * 100)
+  
+➡️ Removing missing values
+   Remove rows containing missing values:     df.dropna()
+   Remove columns containing missing values:  df.dropna(axis=1)
+   Remove rows where every value is missing:  df.dropna(how="all")
+   Require a minimum number of valid values:  df.dropna(thresh=2)
+   Only consider particular columns:          df.dropna(subset=["Age"])
+
+➡️ Filling missing values
+   Fill all missing values with zero:   df.fillna(0)
+   Fill one column with its average:    df["Age"] = df["Age"].fillna(df["Age"].mean())
+   Fill using the median:               df["Marks"] = df["Marks"].fillna(df["Marks"].median())
+   Fill using the most frequent value:  df["Age"] = df["Age"].fillna(df["Age"].mode()[0])
+
+➡️ Forward and backward filling
+   Forward fill:      df.ffill()
+   Backward fill:     df.bfill()
+Note:These methods are particularly useful for ordered time-series data.
+
+➡️ Interpolation
+   Estimate missing numerical values:   df["Marks"] = df["Marks"].interpolate()
+   Other options include:
+   df.interpolate(method="linear")
+   df.interpolate(method="time")
+Note: Time interpolation requires a suitable datetime index.
+
+➡️ Choosing the right method
+  Situation                                   Possible approach 
+  Small amount of missing numerical data:     Median or mean
+  Missing categorical values:                 Mode or explicit category
+  Time-series measurements:                   Forward fill or interpolation
+  Mostly empty column:                        Consider removing it
+  Missing values with meaningful absence:     Preserve as missing or create an indicator
+
+Note: Never automatically replace every missing value with zero. 
+      Zero may have a completely different meaning. 
+  
+➡️ Duplicate Data
+➡️ Find duplicates:       df.duplicated()
+   Count duplicates:      df.duplicated().sum()
+  
+➡️ Remove duplicates:            df.drop_duplicates()
+   Keep the first occurrence:    df.drop_duplicates(keep="first")
+   Keep the last occurrence:     df.drop_duplicates(keep="last")
+   Remove all duplicated groups: df.drop_duplicates(keep=False)
+  
+➡️ Check duplicates using selected columns
+   df.duplicated(subset=["Name"])
+   df.drop_duplicates(subset=["Name"]) 
+
+➡️ Data Types and Conversion
+➡️ Understanding data types
+   Common Pandas data types:
+   Data type             Meaning
+   int64                 Integer
+   float64               Decimal number
+   object                General Python objects, often strings
+   string                Pandas string type
+   bool                  True or False
+   datetime64            Date and time
+   category              Categorical data
+   Int64                 Nullable integer
+➡️Checking data types:   df.dtypes
+  
+➡️ Changing data types:             df["Age"] = df["Age"].astype("int64")
+   Use nullable integer type 
+  when missing values must remain:  df["Age"] = df["Age"].astype("Int64")
+  Convert to string:                df["Name"] = df["Name"].astype("string")
+  Convert to categorical:           df["City"] = df["City"].astype("category")
+  
+➡️ Converting numerical data
+df["Marks"] = pd.to_numeric(df["Marks"],errors="coerce")
+
+errors="coerce" (converts invalid values into missing values.)
+  
+➡️ Converting dates:   df["Date"] = pd.to_datetime(df["Date"],errors="coerce")
+➡️ Memory usage:
+   df.info(memory_usage="deep")
+   df.memory_usage(deep=True)
+Note: Choosing appropriate data types can significantly reduce memory usage.
+
+
+exercise:
+1. From a dataset of 100 students, find:
+   Students scoring above 75.
+   Students from Delhi or Mumbai.
+   Students aged between 18 and 21.
+   Students scoring above 80 and living in Delhi.
+   Students whose names start with A.
