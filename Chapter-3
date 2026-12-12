@@ -1,0 +1,159 @@
+➡️ DATA TRANSFORMATION
+
+➡️ Sorting, Replacing and Mapping
+
+ Sorting values :      df.sort_values("Marks")
+ Descending order:     df.sort_values("Marks",ascending=False)
+Sort using multiple columns:  df.sort_values(["City", "Marks"],ascending=[True, False])
+
+ Sorting indexes:      df.sort_index()
+
+ Resetting the index:   df.reset_index(drop=True)
+
+ Setting the index:     df.set_index("Name")
+
+ Replacing values:      df["City"] = df["City"].replace("Delhi", "New Delhi")
+
+ Replace multiple values:  df.replace({"Delhi": "New Delhi","Noida": "Uttar Pradesh"})
+
+ Mapping values:    city_mapping = {
+                                    "Delhi": "North",
+                                     "Mumbai": "West",
+                                    "Noida": "North"}
+                    df["Region"] = df["City"].map(city_mapping)
+
+ Applying functions:       df["Marks"].apply(lambda x: x + 5)
+
+Apply a function to a column:    def grade(marks):
+                                      if marks >= 90:
+                                         return "A"
+                                      elif marks >= 75:
+                                          return "B"
+                                      else:
+                                          return "C"
+                                 df["Grade"] = df["Marks"].apply(grade)
+
+➡️ Vectorized operations
+   Prefer vectorized operations when possible:   df["Marks"] = df["Marks"] + 5
+
+Note: This is usually preferable to manually looping through every row.
+
+➡️ Basic operations:
+   df["Name"].str.lower()
+   df["Name"].str.upper()
+   df["Name"].str.title()
+   df["Name"].str.capitalize()
+
+➡️  Removing spaces:
+    df["Name"].str.strip()
+    df["Name"].str.lstrip()
+    df["Name"].str.rstrip()
+
+➡️  Finding text:
+    df["Name"].str.contains("an", case=False, na=False)
+    df["Name"].str.startswith("A")
+    df["Name"].str.endswith("a")
+
+➡️  Replacing text:
+    df["Name"].str.replace(
+        "Rahul",
+        "Rahul Kumar",
+         regex=False
+    )
+
+➡️ Splitting strings:   df["Full_Name"].str.split(" ")
+
+   Expand into columns: df["Full_Name"].str.split(" ",expand=True)
+
+➡️ Extracting patterns:  df["Phone"].str.extract(r"(\d{10})")
+
+Note: Regular expressions are useful for finding patterns in text.
+
+➡️ GROUPING AND STATISTICS
+➡️ GroupBy:
+  GroupBy is among the most powerful Pandas features.
+
+Imagine you have sales information for multiple cities.
+
+City                     Product                     Sales
+
+Delhi                    Laptop                      50000
+Mumbai                   Phone                       30000
+Delhi                    Phone                       20000
+Mumbai                   Laptop                      60000
+
+You want to calculate sales by city.
+
+1 Basic groupby:         df.groupby("City")["Sales"].sum()
+
+2 Different aggregation methods:
+  df.groupby("City")["Sales"].mean()
+  df.groupby("City")["Sales"].max()
+  df.groupby("City")["Sales"].min()
+  df.groupby("City")["Sales"].count()
+
+3 Multiple grouping columns:
+
+df.groupby(
+    ["City", "Product"]
+)["Sales"].sum()
+
+4 Multiple aggregations:
+
+df.groupby("City").agg({
+    "Sales": ["sum", "mean", "max"],
+    "Product": "count"
+})
+
+Named aggregation:
+
+df.groupby("City").agg(
+    total_sales=("Sales", "sum"),
+    average_sales=("Sales", "mean"),
+    maximum_sales=("Sales", "max")
+)
+
+5 Understanding agg()
+
+agg() allows you to apply multiple aggregation functions.
+
+df["Sales"].agg([
+    "sum",
+    "mean",
+    "median",
+    "min",
+    "max"
+])
+
+6 Understanding transform()
+
+Unlike aggregation, transform generally returns
+results aligned with the original rows.
+
+df["City_Average"] = (
+    df.groupby("City")["Sales"]
+    .transform("mean")
+)
+
+Note: This is useful when you want group-level information without reducing the dataset.
+
+7 Understanding filter()
+
+df.groupby("City").filter(
+    lambda group: group["Sales"].sum() > 50000
+)
+
+8 Ranking:
+
+df["Rank"] = df["Sales"].rank(
+    ascending=False
+)
+
+9 Cumulative operations:
+df["Cumulative_Sales"] = df["Sales"].cumsum()
+
+Other methods:
+df["Sales"].cummax()
+df["Sales"].cummin()
+df["Sales"].cumprod()
+
